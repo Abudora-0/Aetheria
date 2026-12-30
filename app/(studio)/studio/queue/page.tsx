@@ -12,9 +12,10 @@ export default async function QueuePage() {
   const user = (await getCurrentUser())!;
   const [data, posts] = await Promise.all([getData(), getPostsForUser(user.id)]);
 
-  const queue = posts.filter((p) =>
-    ["scheduled", "publishing", "failed"].includes(p.status),
-  );
+  // next one out goes first
+  const queue = posts
+    .filter((p) => ["scheduled", "publishing", "failed"].includes(p.status))
+    .sort((a, b) => (a.scheduledFor ?? "").localeCompare(b.scheduledFor ?? ""));
   const recent = posts
     .filter((p) => p.status === "published" || p.status === "cancelled")
     .slice(0, 8);

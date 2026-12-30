@@ -124,7 +124,7 @@ export function TheDial({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
       <section className="panel flex min-w-0 flex-col items-center p-6">
         <h2 className="self-start text-sm font-medium text-[var(--muted-foreground)]">
           Today, {format(today, "EEEE d")}
@@ -294,7 +294,7 @@ export function TheDial({
                         dragId === p.id && "opacity-40",
                       )}
                     >
-                      <span className="flex items-center gap-1">
+                      <span className="flex flex-wrap items-center gap-1">
                         {p.networks.slice(0, 3).map((n) => {
                           const meta = NETWORKS[n];
                           return <meta.icon key={n} size={9} style={{ color: meta.accent }} />;

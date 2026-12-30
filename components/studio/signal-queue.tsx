@@ -63,7 +63,7 @@ export function SignalQueue({
           <p className="text-xs text-[var(--faint-foreground)]">
             {demoMode
               ? "Demo mode: run the worker manually to publish now."
-              : "A Vercel cron ticks the worker every minute."}
+              : "A Vercel cron runs the worker once a day."}
           </p>
         </div>
         <Button size="sm" onClick={runWorker} disabled={busy === "worker"} magnetic={false}>

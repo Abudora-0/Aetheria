@@ -45,11 +45,15 @@ export function StatTile({
   return (
     <div className="panel hover-lift p-4">
       <p className="text-xs text-[var(--faint-foreground)]">{label}</p>
-      <div className="mt-1 flex items-end justify-between">
+      <div className="mt-1 flex items-end justify-between gap-2">
         <span className="font-display text-2xl font-semibold text-[var(--foreground)]">
           <Odometer value={value} format={format} suffix={suffix} />
         </span>
-        {spark ? <Sparkline data={spark} width={72} height={26} /> : null}
+        {spark ? (
+          <div className="min-w-0 pr-1">
+            <Sparkline data={spark} width={72} height={26} />
+          </div>
+        ) : null}
       </div>
       {typeof delta === "number" ? (
         <p

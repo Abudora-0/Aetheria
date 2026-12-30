@@ -22,14 +22,16 @@ interface DateTimePickerProps {
   label?: string;
 }
 
-// Rough height of the open popup (month grid + time dial + padding). Used to
-// decide whether it has room to drop down or needs to open upward instead.
-const POPUP_HEIGHT = 380;
+// below this much room the popup opens upward, if there is more space there
+const POPUP_HEIGHT = 560;
+// the sticky studio bar paints over anything above this line
+const TOP_BAR = 60;
 
 /** Date and time picker: a month grid paired with an orrery style 24 hour dial. */
 export function DateTimePicker({ value, onChange, minDate, className, label }: DateTimePickerProps) {
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState<"down" | "up">("down");
+  const [maxHeight, setMaxHeight] = useState<number>();
   const [view, setView] = useState(() => startOfMonth(value ?? new Date()));
   const rootRef = useRef<HTMLDivElement>(null);
   const current = value ?? new Date();
@@ -39,8 +41,10 @@ export function DateTimePicker({ value, onChange, minDate, className, label }: D
       const rect = rootRef.current?.getBoundingClientRect();
       if (rect) {
         const spaceBelow = window.innerHeight - rect.bottom;
-        const spaceAbove = rect.top;
-        setPlacement(spaceBelow < POPUP_HEIGHT && spaceAbove > spaceBelow ? "up" : "down");
+        const spaceAbove = rect.top - TOP_BAR;
+        const up = spaceBelow < POPUP_HEIGHT && spaceAbove > spaceBelow;
+        setPlacement(up ? "up" : "down");
+        setMaxHeight((up ? spaceAbove : spaceBelow) - 12);
       }
     }
     setOpen((o) => !o);
@@ -107,9 +111,10 @@ export function DateTimePicker({ value, onChange, minDate, className, label }: D
                the text behind it show through. Flips to open upward
                (placement === "up") when there isn't room below it. */
             className={cn(
-              "absolute z-50 max-h-[calc(100vh-2rem)] w-[320px] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-solid)] p-3 shadow-[var(--glow)]",
+              "absolute z-50 w-[320px] overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-solid)] p-3 shadow-[var(--glow)]",
               placement === "up" ? "bottom-full mb-1.5" : "top-full mt-1.5",
             )}
+            style={{ maxHeight }}
           >
             <div className="mb-2 flex items-center justify-between">
               <button

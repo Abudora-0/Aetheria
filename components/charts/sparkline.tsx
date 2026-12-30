@@ -25,7 +25,7 @@ export function Sparkline({
   const path = line<number>().x((_, i) => x(i)).y((d) => y(d)).curve(curveMonotoneX)(data) ?? "";
 
   return (
-    <svg width={width} height={height} className="overflow-visible">
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="h-auto max-w-full overflow-visible">
       <defs>
         <linearGradient id={`sp-${gid}`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor={stroke} stopOpacity="0.3" />
