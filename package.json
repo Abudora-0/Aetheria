@@ -2,6 +2,7 @@
   "name": "aetheria",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Automated social media scheduling and analytics suite for content creators.",
   "scripts": {
     "dev": "next dev",

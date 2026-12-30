@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       updated="September 2026"
       intro="Aetheria is a social media scheduling and analytics application. This policy explains what
         information the app handles, why, and the choices you have. It applies to the hosted app at
-        aetheriia.vercel.app and to any self-hosted deployment of the open-source project."
+        aetheriia.vercel.app and to any authorised deployment of its code."
     >
       <LegalSection heading="Information we collect">
         <p>We collect only what the product needs to work:</p>
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Contact">
         <p>
-          Aetheria is an open-source project. For privacy questions or data requests, open an issue at{" "}
+          For privacy questions or data requests, open an issue at{" "}
           <a href="https://github.com/Abudora-0/Aetheria/issues">
             github.com/Abudora-0/Aetheria/issues
           </a>

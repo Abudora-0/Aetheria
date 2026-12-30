@@ -17,8 +17,9 @@ export default function TermsPage() {
       <LegalSection heading="The service">
         <p>
           Aetheria lets you draft posts, schedule them, publish automatically to connected social
-          networks, and review analytics about their performance. It is an open-source project
-          (MIT licensed) provided on an as-is basis, without a service-level guarantee.
+          networks, and review analytics about their performance. The source code is public but all
+          rights are reserved. The service is provided on an as-is basis, without a service-level
+          guarantee.
         </p>
       </LegalSection>
 

@@ -66,7 +66,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-[var(--border)] px-6 py-5">
         <div className="mx-auto flex max-w-[var(--shell-max)] flex-col items-center justify-between gap-2 text-xs text-[var(--faint-foreground)] sm:flex-row">
-          <span>Built for creators who move fast. MIT licensed.</span>
+          <span>Built for creators who move fast.</span>
           <span>&copy; {new Date().getFullYear()} Aetheria</span>
         </div>
       </div>
